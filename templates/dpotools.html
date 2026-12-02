@@ -90,7 +90,10 @@
           {{ request.user }}
         {% endif %}
         <p></p>
-        <a href="{% url 'logout' %}" class="btn btn-link btn-lg " role="button">{% translate "Logout" %}</a>
+        <form method="post" action="{% url 'logout' %}" class="btn btn-link btn-lg " role="button">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link btn-lg">{% translate "Logout" %}</button>
+        </form>
       {% else %}
         {% translate "Not logged in." %}<br>
         <p></p>
