@@ -6,7 +6,7 @@ from django.test import Client
 from django.conf import settings
 from django.urls import reverse
 from django.contrib.auth.models import User
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 from breach.views import (
     BreachHintsView,

@@ -12,6 +12,6 @@ django-rosetta
 pylint-django
 coverage
 django-webtest
-PyPDF2
+pypdf
 flake8
 django-coverage-plugin
