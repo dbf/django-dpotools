@@ -56,8 +56,8 @@ issue), such as additional form fields or choice options (prerequisite:
 must be useful for others).
 
 If you are the local IT crowd forced by your DPO to try this: Install
-Python 3.9+ on your machine, git clone this repository, create a virtual
-environment and pip install the requirements into it. Copy
+Python 3.11+ on your machine, git clone this repository, create a
+virtual environment and pip install the requirements into it. Copy
 *local_settings_fake.py* to *local_settings.py* and provide the required
 data for your entity. __Carefully review the global *settings.py* as
 well.__ django-dpotools is pretty much standard Django,
@@ -113,6 +113,6 @@ Similar open source projects that i know of (but did not try yet):
 
 ---
 
-[1] [https://docs.djangoproject.com/en/4.2/topics/i18n/translation/](https://docs.djangoproject.com/en/4.2/topics/i18n/translation/)  
+[1] [https://docs.djangoproject.com/en/5.2/topics/i18n/translation/](https://docs.djangoproject.com/en/5.2/topics/i18n/translation/)
 [2] [https://black.readthedocs.io/](https://black.readthedocs.io/)  
 [3] [https://www.eupl.eu/](https://www.eupl.eu/)  
