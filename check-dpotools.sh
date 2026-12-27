@@ -37,6 +37,8 @@ PY_FILES="
 ./breach/models.py
 ./breach/templatetags/breach_get_choice_text.py
 ./breach/forms.py
+./dpotools/dpotoolsmsf.py
+./dpotools/urls.py
 ./landing/urls.py
 ./landing/views.py
 ./landing/tests/test_views.py
@@ -53,7 +55,6 @@ PY_FILES="
 ./rpa/templatetags/rpa_get_choice_text.py
 ./rpa/templatetags/rpa_get_date_intro.py
 ./rpa/forms.py
-./dpotools/urls.py
 "
 
 ### functions

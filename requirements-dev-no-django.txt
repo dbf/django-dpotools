@@ -3,7 +3,6 @@ crispy_bootstrap4==2025.6
 django-weasyprint
 django-settings-export
 django-extra-views
-django-multiselectfield>=0.1,<1.0
 python-magic
 black
 django-debug-toolbar

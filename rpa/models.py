@@ -4,7 +4,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
-from multiselectfield import MultiSelectField
+from dpotools.dpotoolsmsf import DPOTMultiSelField
 
 
 class Rpa(models.Model):
@@ -383,7 +383,7 @@ class PurposeAndLegalBasis(models.Model):
     plb_purpose = models.TextField(
         max_length=1000,
     )
-    plb = MultiSelectField(choices=PLB_CHOICES, max_length=250, default="")
+    plb = DPOTMultiSelField(choices=PLB_CHOICES, max_length=250, default="")
     plb_reasons = models.TextField(
         max_length=1000,
     )
@@ -545,7 +545,7 @@ class TransferToThirdCountry(models.Model):
         blank=True,
     )
     ttc_3rdcountry_adequacy = models.BooleanField(blank=True, null=True)
-    ttc_non_adequacy_choices = MultiSelectField(
+    ttc_non_adequacy_choices = DPOTMultiSelField(
         choices=TTC_NON_ADEQUACY_CHOICES, max_length=250, default="", blank=True
     )
     ttc_non_adequacy_explanation = models.TextField(
@@ -656,7 +656,7 @@ class Transparency(models.Model):
     rpa = models.ForeignKey(
         Rpa, on_delete=models.CASCADE, related_name="transparencies"
     )
-    tran_choices = MultiSelectField(
+    tran_choices = DPOTMultiSelField(
         choices=TRAN_CHOICES, max_length=250, default="", blank=True
     )
     tran_explanation = models.TextField(
@@ -784,13 +784,13 @@ class PrivacyImpactAssessment(models.Model):
     )
     rpa = models.ForeignKey(Rpa, on_delete=models.CASCADE, related_name="pias")
     pia_required = models.BooleanField(blank=True, null=True)
-    pia_not_required_reason = MultiSelectField(
+    pia_not_required_reason = DPOTMultiSelField(
         choices=PIA_NR_CHOICES,
         max_length=250,
         default="",
         blank=True,
     )
-    pia_results = MultiSelectField(
+    pia_results = DPOTMultiSelField(
         choices=PIA_RESULTS, max_length=250, default="", blank=True
     )
     pia_dpo_comment = models.TextField(
@@ -1118,56 +1118,56 @@ class TOM(models.Model):
     tom_handling = models.CharField(
         max_length=50, default="", blank=True, choices=TOM_HANDLING_CHOICES
     )
-    tom_pseudonym_selection = MultiSelectField(
+    tom_pseudonym_selection = DPOTMultiSelField(
         choices=TOM_PSEUDONYMIZATION_CHOICES, max_length=1000, default="", blank=True
     )
     tom_pseudonym = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_encryption_selection = MultiSelectField(
+    tom_encryption_selection = DPOTMultiSelField(
         choices=TOM_ENCRYPTION_CHOICES, max_length=1000, default="", blank=True
     )
     tom_encryption = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_integrity_selection = MultiSelectField(
+    tom_integrity_selection = DPOTMultiSelField(
         choices=TOM_INTEGRITY_CHOICES, max_length=1000, default="", blank=True
     )
     tom_integrity = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_availability_selection = MultiSelectField(
+    tom_availability_selection = DPOTMultiSelField(
         choices=TOM_AVAILABILITY_CHOICES, max_length=1000, default="", blank=True
     )
     tom_availability = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_evaluation_selection = MultiSelectField(
+    tom_evaluation_selection = DPOTMultiSelField(
         choices=TOM_EVALUATION_CHOICES, max_length=1000, default="", blank=True
     )
     tom_evaluation = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_appropriation_selection = MultiSelectField(
+    tom_appropriation_selection = DPOTMultiSelField(
         choices=TOM_APPROPRIATION_CHOICES, max_length=1000, default="", blank=True
     )
     tom_appropriation = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_transparency_selection = MultiSelectField(
+    tom_transparency_selection = DPOTMultiSelField(
         choices=TOM_TRANSPARENCY_CHOICES, max_length=1000, default="", blank=True
     )
     tom_transparency = models.TextField(
         blank=True,
         max_length=2000,
     )
-    tom_subject_rights_selection = MultiSelectField(
+    tom_subject_rights_selection = DPOTMultiSelField(
         choices=TOM_SUBJECT_RIGHTS_CHOICES, max_length=1000, default="", blank=True
     )
     tom_subject_rights = models.TextField(

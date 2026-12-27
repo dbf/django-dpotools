@@ -41,7 +41,6 @@ from .models import (
     RPAAnnex,
 )
 
-
 CPD_CHOICES = _("Categories of personal data choices")
 
 

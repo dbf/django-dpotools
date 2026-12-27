@@ -6,7 +6,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
-from multiselectfield import MultiSelectField
+from dpotools.dpotoolsmsf import DPOTMultiSelField
 
 
 class Breach(models.Model):
@@ -226,7 +226,7 @@ class BreachDescription(models.Model):
     breach = models.ForeignKey(
         Breach, on_delete=models.CASCADE, related_name="descriptions"
     )
-    bdesc_selection = MultiSelectField(
+    bdesc_selection = DPOTMultiSelField(
         choices=BDESC_CHOICES, max_length=200, default="", blank=True
     )
     bdesc_selection_other = models.TextField(
@@ -348,14 +348,14 @@ class BreachAffectedData(models.Model):
     breach = models.ForeignKey(
         Breach, on_delete=models.CASCADE, related_name="affected_data"
     )
-    baffd_selection = MultiSelectField(
+    baffd_selection = DPOTMultiSelField(
         choices=BAFFD_DATA_CHOICES, max_length=200, default="", blank=True
     )
     baffd_selection_other = models.TextField(
         blank=True,
         max_length=300,
     )
-    baffd_special_selection = MultiSelectField(
+    baffd_special_selection = DPOTMultiSelField(
         choices=BAFFD_SPECIAL_DATA_CHOICES, max_length=200, default="", blank=True
     )
     baffd_special_unknown_reason = models.TextField(
@@ -437,7 +437,7 @@ class BreachAffectedSubjects(models.Model):
     breach = models.ForeignKey(
         Breach, on_delete=models.CASCADE, related_name="affected_subjects"
     )
-    baffs_selection = MultiSelectField(
+    baffs_selection = DPOTMultiSelField(
         choices=BAFFS_DATA_CHOICES, max_length=200, default="", blank=True
     )
     baffs_selection_other = models.TextField(
@@ -524,21 +524,21 @@ class BreachConsequences(models.Model):
     breach = models.ForeignKey(
         Breach, on_delete=models.CASCADE, related_name="consequences"
     )
-    bcons_confidentiality_selection = MultiSelectField(
+    bcons_confidentiality_selection = DPOTMultiSelField(
         choices=BCONS_CONFIDENTIALITY_CHOICES, max_length=200, default="", blank=True
     )
     bcons_confidentiality = models.TextField(
         blank=True,
         max_length=300,
     )
-    bcons_integrity_selection = MultiSelectField(
+    bcons_integrity_selection = DPOTMultiSelField(
         choices=BCONS_INTEGRITY_CHOICES, max_length=200, default="", blank=True
     )
     bcons_integrity = models.TextField(
         blank=True,
         max_length=300,
     )
-    bcons_availability_selection = MultiSelectField(
+    bcons_availability_selection = DPOTMultiSelField(
         choices=BCONS_AVAILABILITY_CHOICES, max_length=200, default="", blank=True
     )
     bcons_availability = models.TextField(
@@ -664,7 +664,7 @@ class BreachCommunication(models.Model):
         blank=True,
         max_length=1000,
     )
-    bcomm_modality_selection = MultiSelectField(
+    bcomm_modality_selection = DPOTMultiSelField(
         choices=BCOMM_MODALITY_CHOICES, max_length=200, default="", blank=True
     )
     bcomm_modality = models.TextField(

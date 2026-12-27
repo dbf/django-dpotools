@@ -43,7 +43,6 @@ INSTALLED_APPS = [
 #    'lockdown',
     'crispy_forms',
     'crispy_bootstrap4',
-    'multiselectfield',
     'extra_views',
     'landing.apps.LandingConfig',
     'contact.apps.ContactConfig',
