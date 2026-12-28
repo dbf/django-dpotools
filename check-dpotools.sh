@@ -39,6 +39,7 @@ PY_FILES="
 ./breach/forms.py
 ./dpotools/dpotoolsmsf.py
 ./dpotools/urls.py
+./dpotools/tests/test_dpotoolsmsf.py
 ./landing/urls.py
 ./landing/views.py
 ./landing/tests/test_views.py

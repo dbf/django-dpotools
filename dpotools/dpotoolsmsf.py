@@ -142,7 +142,7 @@ class DPOTMultiSelField(models.CharField):
         return ",".join(str(item) for item in value)
 
     def value_to_string(self, obj):
-        return self.get_prep_value(self._get_val_from_obj(obj))
+        return self.get_prep_value(self.value_from_object(obj))
 
     def validate(self, value, model_instance):
         if not self.editable or self.choices is None:
