@@ -51,6 +51,7 @@ PY_FILES="
 ./rpa/tests/test_functional.py
 ./rpa/tests/test_views.py
 ./rpa/tests/test_forms.py
+./rpa/tests/test_templatetags.py
 ./rpa/apps.py
 ./rpa/models.py
 ./rpa/templatetags/rpa_get_choice_text.py

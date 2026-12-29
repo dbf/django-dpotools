@@ -1,4 +1,6 @@
-from django.test import TestCase
+from django.core import mail
+from django.forms import modelformset_factory
+from django.test import TestCase, override_settings
 from django.conf import settings
 
 from rpa.forms import (
@@ -21,6 +23,30 @@ from rpa.forms import (
     PrivacyImpactAssessmentForm,
     TOMForm,
     RPAAnnexForm,
+    TimeLimitForErasureFormSet,
+    CategoryOfRecipientsFormSet,
+    AccessGroupFormSet,
+)
+from rpa.models import (
+    TimeLimitForErasure,
+    CategoryOfRecipients,
+    AccessGroup,
+)
+
+TleFormSet = modelformset_factory(
+    TimeLimitForErasure,
+    form=TimeLimitForErasureForm,
+    formset=TimeLimitForErasureFormSet,
+)
+CrecFormSet = modelformset_factory(
+    CategoryOfRecipients,
+    form=CategoryOfRecipientsForm,
+    formset=CategoryOfRecipientsFormSet,
+)
+AgFormSet = modelformset_factory(
+    AccessGroup,
+    form=AccessGroupForm,
+    formset=AccessGroupFormSet,
 )
 
 
@@ -36,6 +62,43 @@ class RpaFormTest(TestCase):
         }
         form = RpaForm(data=form_data)
         self.assertTrue(form.is_valid())
+
+    def test_save_sends_email_when_enabled(self):
+        """Test whether RpaForm.save() triggers an on_commit email to
+        the DPO when EMAIL_DPO_ON_NEW_RPA is True.
+        """
+        form_data = {
+            "slug": "satva2022",
+            "rpa_bumper": True,
+            "helptext_display_default": "show",
+        }
+        with override_settings(EMAIL_DPO_ON_NEW_RPA=True):
+            with self.captureOnCommitCallbacks(execute=True):
+                form = RpaForm(data=form_data)
+                self.assertTrue(form.is_valid())
+                instance = form.save()
+        self.assertEqual(len(mail.outbox), 1)
+        msg = mail.outbox[0]
+        self.assertIn("New RPA generated", msg.subject)
+        self.assertIn(instance.slug, msg.body)
+        self.assertEqual(msg.from_email, settings.DEFAULT_FROM_EMAIL)
+        self.assertEqual(msg.to, [settings.EMAIL_ON_NEW_DOC_RECIPIENT])
+
+    def test_save_no_email_when_disabled(self):
+        """RpaForm.save() does not send an email when
+        EMAIL_DPO_ON_NEW_RPA is False (the default).
+        """
+        form_data = {
+            "slug": "satva2022",
+            "rpa_bumper": True,
+            "helptext_display_default": "show",
+        }
+        with override_settings(EMAIL_DPO_ON_NEW_RPA=False):
+            with self.captureOnCommitCallbacks(execute=True):
+                form = RpaForm(data=form_data)
+                self.assertTrue(form.is_valid())
+                form.save()
+        self.assertEqual(len(mail.outbox), 0)
 
 
 class ProcessingActivityNameFormTest(TestCase):
@@ -371,6 +434,10 @@ class TransferToThirdCountryFormTest(TestCase):
         form_data["ttc_non_adequacy_explanation"] = ""
         form = TransferToThirdCountryForm(data=form_data)
         self.assertFalse(form.is_valid())
+        # 6th form run
+        form_data["ttc_3rdcountry_intended"] = False
+        form = TransferToThirdCountryForm(data=form_data)
+        self.assertTrue(form.is_valid())
 
 
 class AccessGroupFormTest(TestCase):
@@ -562,6 +629,11 @@ class TOMFormTest(TestCase):
         form_data["tom_subject_rights"] = ""
         form = TOMForm(data=form_data)
         self.assertFalse(form.is_valid())
+        # 11th form run
+        form_data["tom_handling"] = "tom_certified"
+        form_data["tom_subject_rights"] = "Some measures regarding subject rights."
+        form = TOMForm(data=form_data)
+        self.assertTrue(form.is_valid())
 
 
 class RPAAnnexFormTest(TestCase):
@@ -575,3 +647,95 @@ class RPAAnnexFormTest(TestCase):
         }
         form = RPAAnnexForm(data=form_data)
         self.assertTrue(form.is_valid())
+
+
+class TimeLimitForErasureFormSetTest(TestCase):
+    """Regression tests for TimeLimitForErasureFormSet.clean()."""
+
+    formset_cls = TleFormSet
+    handling_field = "tle_handling"
+    filler_field = "tle_start"
+    valid_handling = "tle_in_annex"
+
+    def make_data(self, form0=None, form1=None, total=None):
+        prefix = self.formset_cls().prefix
+        if total is None:
+            total = sum(1 for f in (form0, form1) if f is not None)
+        data = {
+            f"{prefix}-TOTAL_FORMS": str(total),
+            f"{prefix}-INITIAL_FORMS": "0",
+            f"{prefix}-MIN_NUM_FORMS": "0",
+            f"{prefix}-MAX_NUM_FORMS": "1000",
+        }
+        if form0 is not None:
+            data.update({f"{prefix}-0-{k}": v for k, v in form0.items()})
+        if form1 is not None:
+            data.update({f"{prefix}-1-{k}": v for k, v in form1.items()})
+        return data
+
+    def test_empty_formset_does_not_crash(self):
+        """Test whether an empty formset does not raise
+        UnboundLocalError.
+        """
+        formset = self.formset_cls(data=self.make_data(total=0))
+        self.assertTrue(formset.is_valid())
+        self.assertEqual(len(formset.forms), 0)
+
+    def test_all_forms_blank_does_not_crash(self):
+        """Two blank (unchanged) forms have empty cleaned_data, so
+        clean() must not raise UnboundLocalError.
+        """
+        formset = self.formset_cls(data=self.make_data({}, {}))
+        self.assertTrue(formset.is_valid())
+        self.assertEqual(formset.forms[0].errors, {})
+        self.assertEqual(formset.forms[1].errors, {})
+
+    def test_first_form_missing_handling_flagged(self):
+        """The first form with cleaned_data that leaves the handling
+        field empty gets a handling error added by clean().
+        """
+        formset = self.formset_cls(
+            data=self.make_data({self.filler_field: "Some value."}, {})
+        )
+        self.assertFalse(formset.is_valid())
+        self.assertIn(self.handling_field, formset.forms[0].errors)
+        self.assertEqual(formset.forms[1].errors, {})
+
+    def test_valid_handling_is_valid_and_propagates(self):
+        """A valid non-``in_rpa`` handling makes the formset valid and
+        is propagated to the other (blank-handling) form by the second
+        loop.
+        """
+        formset = self.formset_cls(
+            data=self.make_data(
+                {self.handling_field: self.valid_handling},
+                {self.filler_field: "Some value."},
+            )
+        )
+        self.assertTrue(formset.is_valid())
+        self.assertEqual(formset.forms[0].errors, {})
+        self.assertEqual(formset.forms[1].errors, {})
+        self.assertEqual(
+            formset.forms[1].cleaned_data[self.handling_field],
+            self.valid_handling,
+        )
+
+
+class CategoryOfRecipientsFormSetTest(TimeLimitForErasureFormSetTest):
+    """Same clean() regression tests for the CategoryOfRecipients
+    formset.
+    """
+
+    formset_cls = CrecFormSet
+    handling_field = "crec_handling"
+    filler_field = "crec_designation"
+    valid_handling = "crec_no_crec"
+
+
+class AccessGroupFormSetTest(TimeLimitForErasureFormSetTest):
+    """Same clean() regression tests for the AccessGroup formset."""
+
+    formset_cls = AgFormSet
+    handling_field = "agrp_handling"
+    filler_field = "agrp_name"
+    valid_handling = "agrp_in_annex"

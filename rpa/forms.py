@@ -816,14 +816,15 @@ class TimeLimitForErasureFormSet(BaseModelFormSet):
         err_3 = _(
             "You must fill in the categories of personal data for this time limit for erasure."
         )
+        tle_handling_flag = None
         for form in self.forms:
             if form.cleaned_data:
                 tle_handling_flag = form.cleaned_data.get("tle_handling")
+                if not tle_handling_flag:
+                    form.add_error("tle_handling", err_0)
                 break
-        if not tle_handling_flag:
-            form.add_error("tle_handling", err_0)
         # set tle_handling for forms with valid data but without field for tle_handling
-        # https://docs.djangoproject.com/en/4.1/topics/forms/modelforms/#overriding-clean-on-a-modelformset
+        # https://docs.djangoproject.com/en/5.2/topics/forms/modelforms/#overriding-clean-on-a-modelformset
         for form in self.forms:
             if form.cleaned_data:
                 if not form.cleaned_data.get("tle_handling"):
@@ -993,12 +994,13 @@ class CategoryOfRecipientsFormSet(BaseModelFormSet):
         err_3 = _(
             "If you intend to transfer personal data, you must fill in the affected categories of personal data."
         )
+        crec_handling_flag = None
         for form in self.forms:
             if form.cleaned_data:
                 crec_handling_flag = form.cleaned_data.get("crec_handling")
+                if not crec_handling_flag:
+                    form.add_error("crec_handling", err_0)
                 break
-        if not crec_handling_flag:
-            form.add_error("crec_handling", err_0)
         # set crec_handling for forms with valid data but without field for crec_handling
         for form in self.forms:
             if form.cleaned_data:
@@ -1269,12 +1271,13 @@ class AccessGroupFormSet(BaseModelFormSet):
         err_4 = _(
             "You must fill in the categories of personal data this access group has access to."
         )
+        agrp_handling_flag = None
         for form in self.forms:
             if form.cleaned_data:
                 agrp_handling_flag = form.cleaned_data.get("agrp_handling")
+                if not agrp_handling_flag:
+                    form.add_error("agrp_handling", err_0)
                 break
-        if not agrp_handling_flag:
-            form.add_error("agrp_handling", err_0)
         # set agrp_handling for forms with valid data but without field for agrp_handling
         for form in self.forms:
             if form.cleaned_data:

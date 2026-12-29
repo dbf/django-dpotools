@@ -303,6 +303,14 @@ class BreachDetailPDFViewTest(TestCase):
         )
         self.assertTrue(expectedfn in con_dis)
 
+    def test_breach_detail_pdf_filename_without_object(self):
+        """get_pdf_filename() without an object uses a generic name
+        (covers the falsy-object branch)."""
+        view = BreachDetailPDFView()
+        view.object = None
+        expectedfn = "Breach-" + str(datetime.date.today().strftime("%Y%m%d")) + ".pdf"
+        self.assertEqual(view.get_pdf_filename(), expectedfn)
+
     def test_breach_detail_pdf_user_other(self):
         """Test whether non-privileged users can detail view breaches
         of other users (pdf export). Should result in 403.

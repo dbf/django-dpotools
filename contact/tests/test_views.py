@@ -68,6 +68,23 @@ class ContactViewTest(TestCase):
         self.assertIn(self.subjstr, mail.outbox[0].subject)
         self.assertIn(self.msgstr, mail.outbox[0].body)
 
+    def test_contact_send_email_with_name_and_email(self):
+        form_data = {
+            "name": "John Eric Chapman",
+            "email": "jec@pmonty-software.com",
+            "subject": self.subjstr,
+            "message": self.msgstr,
+        }
+        request = self.factory.post("/contact/", data=form_data)
+        request.user = AnonymousUser()
+        response = ContactView.as_view()(request)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, "/contact/success/")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(
+            mail.outbox[0].from_email, "John Eric Chapman <jec@pmonty-software.com>"
+        )
+
     def test_contact_send_email_with_attachment(self):
         file = StringIO()
         file.write(self.text)

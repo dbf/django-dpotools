@@ -1,4 +1,5 @@
-from django.test import TestCase
+from django.core import mail
+from django.test import TestCase, override_settings
 from django.conf import settings
 
 from breach.forms import (
@@ -27,6 +28,40 @@ class BreachFormTest(TestCase):
         }
         form = BreachForm(data=form_data)
         self.assertTrue(form.is_valid())
+
+    def test_save_sends_email_when_enabled(self):
+        """BreachForm.save() triggers an on_commit email to the DPO when
+        EMAIL_DPO_ON_NEW_BREACHREP is True (the default)."""
+        form_data = {
+            "slug": "testbreach",
+            "breach_bumper": True,
+            "helptext_display_default": "show",
+        }
+        with self.captureOnCommitCallbacks(execute=True):
+            form = BreachForm(data=form_data)
+            self.assertTrue(form.is_valid())
+            instance = form.save()
+        self.assertEqual(len(mail.outbox), 1)
+        msg = mail.outbox[0]
+        self.assertIn("New breach report generated", msg.subject)
+        self.assertIn(instance.slug, msg.body)
+        self.assertEqual(msg.from_email, settings.DEFAULT_FROM_EMAIL)
+        self.assertEqual(msg.to, [settings.EMAIL_ON_NEW_DOC_RECIPIENT])
+
+    def test_save_no_email_when_disabled(self):
+        """BreachForm.save() does not send an email when
+        EMAIL_DPO_ON_NEW_BREACHREP is False."""
+        form_data = {
+            "slug": "testbreach",
+            "breach_bumper": True,
+            "helptext_display_default": "show",
+        }
+        with override_settings(EMAIL_DPO_ON_NEW_BREACHREP=False):
+            with self.captureOnCommitCallbacks(execute=True):
+                form = BreachForm(data=form_data)
+                self.assertTrue(form.is_valid())
+                form.save()
+        self.assertEqual(len(mail.outbox), 0)
 
 
 class BreachDataControllerFormTest(TestCase):

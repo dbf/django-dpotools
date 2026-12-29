@@ -256,6 +256,15 @@ class RPADetailPDFViewTest(TestCase):
         )
         self.assertTrue(expectedfn in content_disp)
 
+    def test_rpa_detail_pdf_filename_without_object(self):
+        """Test whether get_pdf_filename() without an object uses a
+        generic name.
+        """
+        view = RPADetailPDFView()
+        view.object = None
+        expectedfn = "rpa-" + str(datetime.date.today().strftime("%Y%m%d")) + ".pdf"
+        self.assertEqual(view.get_pdf_filename(), expectedfn)
+
     def test_rpa_detail_pdf_user_other(self):
         """Test whether non-privileged users can detail view RPAs
         of other users (pdf export). Should result in 403.
