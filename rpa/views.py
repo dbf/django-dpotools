@@ -136,7 +136,7 @@ class AllRPAsView(LoginRequiredMixin, UserPassesTestMixin, ListView):
         return is_allowed
 
     def get_queryset(self):
-        return Rpa.objects.all
+        return Rpa.objects.all()
 
 
 class RPADetailView(LoginRequiredMixin, RPAGenUserPassesMixin, DetailView):

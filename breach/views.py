@@ -112,7 +112,7 @@ class AllBreachesView(LoginRequiredMixin, UserPassesTestMixin, ListView):
         return is_allowed
 
     def get_queryset(self):
-        return Breach.objects.all
+        return Breach.objects.all()
 
 
 class BreachDetailView(LoginRequiredMixin, BreachUserPassesMixin, DetailView):
