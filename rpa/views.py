@@ -295,7 +295,7 @@ class RPADeleteView(LoginRequiredMixin, RPAGenUserPassesMixin, DeleteView):
 
 class AllRPADeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     """Allow superusers and staff users with dpo membership to delete
-    any single breach report
+    any single RPA
     """
 
     model = Rpa
