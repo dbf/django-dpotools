@@ -852,159 +852,159 @@ categories of personal data.
     <th class="rpath" colspan="2">{% translate "Information about technical and organisational measures" %}</th>
   </tr>
   <tr>
-    <tr><th class="rpathcite" colspan="2">{% translate "according to Art. 30(1)(g) GDPR in conjunction with Art. 32(1) GDPR" %}</th>
+    <th class="rpathcite" colspan="2">{% translate "according to Art. 30(1)(g) GDPR in conjunction with Art. 32(1) GDPR" %}</th>
+  </tr>
+  {% for tom in rpa.toms.all %}
+    <tr>
+      <td>{% translate "TOM handling choice" %}</td>
+      <td>{{ tom.get_tom_handling_display }}</td>
     </tr>
-    {% for tom in rpa.toms.all %}
+    {% if tom.tom_handling == "tom_in_rpa" %}
       <tr>
-        <td>{% translate "TOM handling choice" %}</td>
-        <td>{{ tom.get_tom_handling_display }}</td>
+        <td>{% translate "TOM: Pseudonymization" %}</td>
+        <td>
+          {% for choice in tom.tom_pseudonym_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_pseudonym_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_pseudonym %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_pseudonym|linebreaksbr }}
+          {% endif %}
+        </td>
       </tr>
-      {% if tom.tom_handling == "tom_in_rpa" %}
-        <tr>
-          <td>{% translate "TOM: Pseudonymization" %}</td>
-          <td>
-            {% for choice in tom.tom_pseudonym_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_pseudonym_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_pseudonym %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_pseudonym|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Encryption" %}</td>
-          <td>
-            {% for choice in tom.tom_encryption_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_encryption_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_encryption %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_encryption|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Integrity and confidentiality" %}</td>
-          <td>
-            {% for choice in tom.tom_integrity_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_integrity_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_integrity %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_integrity|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Availability and Resilience" %}</td>
-          <td>
-            {% for choice in tom.tom_availability_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_availability_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_availability %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_availability|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Evaluation" %}</td>
-          <td>
-            {% for choice in tom.tom_evaluation_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_evaluation_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_evaluation %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_evaluation|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Appropriation" %}</td>
-          <td>
-            {% for choice in tom.tom_appropriation_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_appropriation_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_appropriation %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_appropriation|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Transparency" %}</td>
-          <td>
-            {% for choice in tom.tom_transparency_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_transparency_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_transparency %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_transparency|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-        <tr>
-          <td>{% translate "TOM: Subject rights" %}</td>
-          <td>
-            {% for choice in tom.tom_subject_rights_selection %}
-              <ul>
-                <li>
-                  {{ tom.tom_subject_rights_selection.choices | rpa_get_choice_text:choice }}
-                </li>
-              </ul>
-            {% endfor %}
-            {% if tom.tom_subject_rights %}
-              <p><b>
-                {% translate "Other or additional measures:" %}
-              </b></p>
-              {{ tom.tom_subject_rights|linebreaksbr }}
-            {% endif %}
-          </td>
-        </tr>
-      {% endif %}
+      <tr>
+        <td>{% translate "TOM: Encryption" %}</td>
+        <td>
+          {% for choice in tom.tom_encryption_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_encryption_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_encryption %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_encryption|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Integrity and confidentiality" %}</td>
+        <td>
+          {% for choice in tom.tom_integrity_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_integrity_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_integrity %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_integrity|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Availability and Resilience" %}</td>
+        <td>
+          {% for choice in tom.tom_availability_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_availability_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_availability %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_availability|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Evaluation" %}</td>
+        <td>
+          {% for choice in tom.tom_evaluation_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_evaluation_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_evaluation %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_evaluation|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Appropriation" %}</td>
+        <td>
+          {% for choice in tom.tom_appropriation_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_appropriation_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_appropriation %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_appropriation|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Transparency" %}</td>
+        <td>
+          {% for choice in tom.tom_transparency_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_transparency_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_transparency %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_transparency|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>{% translate "TOM: Subject rights" %}</td>
+        <td>
+          {% for choice in tom.tom_subject_rights_selection %}
+            <ul>
+              <li>
+                {{ tom.tom_subject_rights_selection.choices | rpa_get_choice_text:choice }}
+              </li>
+            </ul>
+          {% endfor %}
+          {% if tom.tom_subject_rights %}
+            <p><b>
+              {% translate "Other or additional measures:" %}
+            </b></p>
+            {{ tom.tom_subject_rights|linebreaksbr }}
+          {% endif %}
+        </td>
+      </tr>
+    {% endif %}
     {% if forloop.last %}
       {% if tom_dpoc %}
         <tr>
@@ -1012,40 +1012,40 @@ categories of personal data.
         </tr>
       {% endif %}
     {% endif %}
-    {% empty %}
-      <tr>
-        <td>{% translate "Error" %}</td>
-        <td>{% translate "No TOM, check your information." %}</td>
-      </tr>
-    {% endfor %}
-  </table>
-
-  <p>&nbsp;</p>
-
-  <table class="rpainfot">
+  {% empty %}
     <tr>
-      <th class="rpath" colspan="2">{% translate "Annexes" %}</th>
+      <td>{% translate "Error" %}</td>
+      <td>{% translate "No TOM, check your information." %}</td>
     </tr>
+  {% endfor %}
+</table>
 
-    {% if rpa.rpa_annexes.all.count == 0 %}
+<p>&nbsp;</p>
+
+<table class="rpainfot">
+  <tr>
+    <th class="rpath" colspan="2">{% translate "Annexes" %}</th>
+  </tr>
+
+  {% if rpa.rpa_annexes.all.count == 0 %}
+    <tr>
+      <td>&nbsp;</td>
+      <td>{% translate "No annexes." %}</td>
+    </tr>
+  {% else %}
+    {% for annex in rpa.rpa_annexes.all %}
       <tr>
-        <td>&nbsp;</td>
-        <td>{% translate "No annexes." %}</td>
+        <td>{% translate "Annex No." %} {{ annex.annex_index  }}</td>
+        <td>{{ annex.annex_name }}</td>
       </tr>
-    {% else %}
-      {% for annex in rpa.rpa_annexes.all %}
-        <tr>
-          <td>{% translate "Annex No." %} {{ annex.annex_index  }}</td>
-          <td>{{ annex.annex_name }}</td>
-        </tr>
-        {% if forloop.last %}
-          {% if annex_dpoc %}
-            <tr>
-              <td class="check" colspan="2">{{ dpo_comment_warning }}</td>
-            </tr>
-          {% endif %}
+      {% if forloop.last %}
+        {% if annex_dpoc %}
+          <tr>
+            <td class="check" colspan="2">{{ dpo_comment_warning }}</td>
+          </tr>
         {% endif %}
-      {% endfor %}
-    {% endif %}
-  </table>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</table>
 <p>&nbsp;</p>
