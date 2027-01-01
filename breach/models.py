@@ -227,7 +227,7 @@ class BreachDescription(models.Model):
         Breach, on_delete=models.CASCADE, related_name="descriptions"
     )
     bdesc_selection = DPOTMultiSelField(
-        choices=BDESC_CHOICES, max_length=200, default="", blank=True
+        choices=BDESC_CHOICES, max_length=300, default="", blank=True
     )
     bdesc_selection_other = models.TextField(
         blank=True,
