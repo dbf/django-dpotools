@@ -38,8 +38,10 @@ PY_FILES="
 ./breach/templatetags/breach_get_choice_text.py
 ./breach/forms.py
 ./dpotools/dpotoolsmsf.py
+./dpotools/dpotoolssetexp.py
 ./dpotools/urls.py
 ./dpotools/tests/test_dpotoolsmsf.py
+./dpotools/tests/test_dpotoolssetexp.py
 ./landing/urls.py
 ./landing/views.py
 ./landing/tests/test_views.py
